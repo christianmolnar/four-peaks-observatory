@@ -44,6 +44,5 @@ These rules are enforced by GitHub Copilot agent instructions in:
 - `.github/copilot-instructions.md`
 - `AGENTS.md`
 - `CLAUDE.md` 
-- `GEMINI.md`
 
 **Any AI agent that creates files in the root directory is violating critical organizational rules.**
