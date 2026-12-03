@@ -1,4 +1,5 @@
 import { BROAD_BAND_NM } from '../filtermix';
+import type { MixLineName } from '../filtermix';
 import { STEP_MIN, narrowbandHours, narrowbandPlan } from '../filtermix/narrowband-hours';
 import type { NbFilterInput, NbInput, NbResult } from '../filtermix/narrowband-hours';
 
@@ -36,6 +37,7 @@ const SII_NM = 672;
 const BAND_TOLERANCE_NM = 5;
 /** The NBZ II's OIII band is narrow (about 8 nm); the NB3-PM's is wide (about 21 nm). */
 const NBZ_OIII_MAX_NM = 12;
+const LINE_NM: Record<MixLineName, number> = { Ha: HA_NM, OIII: OIII_NM, SII: SII_NM };
 
 const has = (f: NbFilterInput, nm: number, maxWidth = Infinity): boolean =>
   (f.bands ?? []).some((b) => Math.abs(b.centreNm - nm) <= BAND_TOLERANCE_NM && b.widthNm <= maxWidth);
@@ -44,24 +46,38 @@ const isNarrow = (f: NbFilterInput): boolean => (f.bands ?? []).every((b) => b.w
 
 const KINDS: Record<NarrowKind, { missing: string; is: (f: NbFilterInput) => boolean }> = {
   NBZ_II: { missing: 'NBZ II-type filter (Ha and OIII)', is: (f) => isNarrow(f) && !has(f, SII_NM) && has(f, HA_NM) && has(f, OIII_NM, NBZ_OIII_MAX_NM) },
-  NB3_PM: { missing: 'NB3-PM-type filter (SII and OIII)', is: (f) => isNarrow(f) && has(f, SII_NM) && has(f, OIII_NM) },
+  NB3_PM: { missing: 'NB3-PM-type filter (SII and OIII)', is: (f) => isNarrow(f) && !has(f, HA_NM) && has(f, SII_NM) && has(f, OIII_NM) },
 };
 
 /**
- * The gear's filter of one kind, known by its passbands. With several, the one the engine rates: recommended first, then the higher gain on this target and
- * train. The id only settles filters the engine cannot tell apart.
+ * The gear's filter of one kind, known by its passbands. With several, the one that does most run on its own: the most needed lines with minutes, then the
+ * higher mean gain, then the name (the engine's own order). Only stand-alone numbers count, so a filter of another kind cannot move the choice.
  */
-function pick(kind: NarrowKind, gear: readonly NbFilterInput[], result: NbResult): { id: string; name: string } | null {
+function pick(kind: NarrowKind, gear: readonly NbFilterInput[], result: NbResult): NbFilterInput | null {
   const rank = (id: string): [number, number] => {
-    const r = result.filters.find((f) => f.filterId === id);
-    return [r?.minutes ?? 0, r?.gain ?? 0];
+    const lines = result.filters.find((f) => f.filterId === id)?.standaloneLines ?? [];
+    return [lines.length, lines.length === 0 ? 0 : lines.reduce((t, l) => t + l.gain, 0) / lines.length];
   };
+  const key = (f: NbFilterInput): string => `${f.name}\u0000${f.id}`;
   const found = gear.filter(KINDS[kind].is).sort((a, b) => {
-    const [aMin, aGain] = rank(a.id);
-    const [bMin, bGain] = rank(b.id);
-    return Number(bMin > 0) - Number(aMin > 0) || bGain - aGain || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    const [aLines, aGain] = rank(a.id);
+    const [bLines, bGain] = rank(b.id);
+    return bLines - aLines || bGain - aGain || (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0);
   });
   return found[0] ?? null;
+}
+
+/** What the narrowband engine says of the target and gear. */
+function readEngine(input: NbInput): { result: NbResult; filters: Record<NarrowKind, NbFilterInput | null> } {
+  const result = narrowbandHours(input);
+  return { result, filters: { NBZ_II: pick('NBZ_II', input.filters, result), NB3_PM: pick('NB3_PM', input.filters, result) } };
+}
+
+/** The engine's recommended narrowband total with only these two filters in the gear. */
+function pairTotal(input: NbInput, pair: readonly NbFilterInput[]): number {
+  const result = narrowbandHours({ ...input, filters: pair });
+  const recommended = new Set(result.filters.filter((f) => f.minutes > 0).map((f) => f.filterId));
+  return narrowbandPlan(result, recommended).reduce((t, l) => t + l.minutes, 0);
 }
 
 export type ModeStatus =
@@ -83,6 +99,8 @@ export interface ModeLine {
   minutes: number;
   /** True when these minutes come from the assumed split. */
   estimate: boolean;
+  /** The lines this target needs that this filter passes, in the order Ha, OIII, SII; empty for broadband. */
+  lines: MixLineName[];
 }
 
 export interface ModePlan {
@@ -95,39 +113,42 @@ export interface ModePlan {
 
 /**
  * The minutes per filter for the selected modes of one target. `input` is the narrowband engine's own input: its broadband hours are the broadband time and its
- * filters are the gear. Throws RangeError for an unknown mode id or an input the engine cannot use.
+ * filters are the gear. The engine is asked only when a selected mode needs narrowband. Throws RangeError for an unknown mode id, a broadband time that is not
+ * a positive number, or (with a narrowband mode) an input the engine cannot use.
  */
 export function planModes(input: NbInput, selected: readonly ModeId[]): ModePlan {
   const unknown = selected.filter((m) => !MODE_IDS.includes(m));
   if (unknown.length > 0) throw new RangeError(`planModes: unknown mode: ${unknown.join(', ')}`);
-  const result = narrowbandHours(input);
+  if (!(Number.isFinite(input.broadbandHours) && input.broadbandHours > 0)) {
+    throw new RangeError(`planModes: broadbandHours must be a positive number: ${input.broadbandHours}`);
+  }
   const broadbandMin = Math.round(input.broadbandHours * 60);
-  const filters: Record<NarrowKind, { id: string; name: string } | null> = {
-    NBZ_II: pick('NBZ_II', input.filters, result),
-    NB3_PM: pick('NB3_PM', input.filters, result),
-  };
-  const planned = (ids: readonly string[]): number => narrowbandPlan(result, new Set(ids)).reduce((t, l) => t + l.minutes, 0);
-  const recommendedMin = planned(result.filters.filter((f) => f.minutes > 0).map((f) => f.filterId));
+  let read: ReturnType<typeof readEngine> | undefined;
+  const engine = (): ReturnType<typeof readEngine> => (read ??= readEngine(input));
 
   const judge = (mode: ModeId): ModeStatus => {
     const need = MODE_FILTERS[mode].filter((k): k is NarrowKind => k !== 'BROADBAND');
     const refused = (reason: string): ModeStatus => ({ mode, status: 'refused', reason });
     const ready = (estimate: boolean, narrow: Partial<Record<NarrowKind, number>>): ModeStatus => ({ mode, status: 'ready', estimate, minutes: { BROADBAND: broadbandMin, ...narrow } });
     if (need.length === 0) return ready(false, {});
+    const { result, filters } = engine();
     const missing = need.filter((k) => filters[k] === null);
     if (missing.length > 0) return refused(`Missing from your gear: ${missing.map((k) => KINDS[k].missing).join(', ')}.`);
     // `needed` is empty for a gated target too.
     if (result.needed.length === 0) return refused('This target has no Ha, OIII or SII worth shooting.');
-    if (recommendedMin === 0) return refused('No narrowband time is recommended for this target.');
+    const nbz = filters.NBZ_II as NbFilterInput;
     if (need.length === 1) {
-      const nbz = filters.NBZ_II as { id: string; name: string };
-      const alone = planned([nbz.id]);
+      // The filter run on its own, whatever else is in the gear.
+      const alone = result.filters.find((f) => f.filterId === nbz.id)?.standaloneMin ?? 0;
       return alone > 0 ? ready(false, { NBZ_II: alone }) : refused(`No ${nbz.name} time is recommended for this target.`);
     }
-    // In the engine's own step; both shares stay above 0 and add up to the recommended total.
-    const share = Math.round((recommendedMin * SPLIT.nbz) / (SPLIT.nbz + SPLIT.nb3) / STEP_MIN) * STEP_MIN;
-    const nbzMin = Math.min(Math.max(share, STEP_MIN), recommendedMin - STEP_MIN);
-    return ready(true, { NBZ_II: nbzMin, NB3_PM: recommendedMin - nbzMin });
+    const total = pairTotal(input, [nbz, filters.NB3_PM as NbFilterInput]);
+    if (total === 0) return refused('No narrowband time is recommended for this target.');
+    if (total < 2 * STEP_MIN) return refused('Too little narrowband time to split between two filters.');
+    // In the engine's own step; both shares are at least one step and add up to the total.
+    const share = Math.round((total * SPLIT.nbz) / (SPLIT.nbz + SPLIT.nb3) / STEP_MIN) * STEP_MIN;
+    const nbzMin = Math.min(Math.max(share, STEP_MIN), total - STEP_MIN);
+    return ready(true, { NBZ_II: nbzMin, NB3_PM: total - nbzMin });
   };
 
   const modes = MODE_IDS.filter((m) => selected.includes(m)).map(judge);
@@ -141,8 +162,10 @@ export function planModes(input: NbInput, selected: readonly ModeId[]): ModePlan
     const minutes = Math.max(...asks.map((a) => a.min));
     // A filter's largest ask is an estimate only when no engine number reaches it.
     const estimate = asks.every((a) => a.min < minutes || a.estimate);
-    const filter = kind === 'BROADBAND' ? { id: null, name: 'Broadband' } : (filters[kind] as { id: string; name: string });
-    return [{ kind, filterId: filter.id, name: filter.name, minutes, estimate }];
+    if (kind === 'BROADBAND') return [{ kind, filterId: null, name: 'Broadband', minutes, estimate, lines: [] }];
+    const { result, filters } = engine();
+    const filter = filters[kind] as NbFilterInput;
+    return [{ kind, filterId: filter.id, name: filter.name, minutes, estimate, lines: result.needed.filter((l) => has(filter, LINE_NM[l])) }];
   });
   return { lines, modes, warnings: computed.some((m) => m.estimate) ? [SHO_WARNING] : [] };
 }
