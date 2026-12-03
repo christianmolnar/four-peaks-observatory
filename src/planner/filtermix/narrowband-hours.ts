@@ -34,7 +34,7 @@ const OIII_4959_SHARE = 0.34;
 /** Hurdle for a narrowband band to be worth its hours: its signal-to-noise per hour over the same line in broadband. Same value as the mix's `BETTER_SNR`. */
 export const GAIN_HURDLE = BETTER_SNR;
 /** Minutes are given in steps of this many. */
-const STEP_MIN = 5;
+export const STEP_MIN = 5;
 const OIII_MAIN_NM = 500.7;
 const OIII_SECOND_NM = 495.9;
 
