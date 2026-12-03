@@ -292,7 +292,23 @@ describe('a target with no emission worth shooting', () => {
     const i = input({ profile: profile({ SII: 1 }) });
     const p = planModes(i, ['RGB_HA', 'SHO_RGB_STARS']);
     expect(reasonOf(p, 'RGB_HA')).toBe('No IDAS NBZ II time is recommended for this target.');
-    expect(modeOf(p, 'SHO_RGB_STARS').status).toBe('ready');
+    expect(reasonOf(p, 'SHO_RGB_STARS')).toBe('The IDAS NBZ II brings no line this target needs.');
+    expect(p.lines.filter((l) => l.kind === 'NBZ_II')).toEqual([]);
+  });
+  it.each(BOTH)('%s on an SII-only target: refused, no narrowband minutes or warning, RGB computed', (mode) => {
+    for (const p of [profile({ SII: 1 }), profile({ SII: 0.3 }), profile({ SII: 1, NII: 0.2 })]) {
+      const i = input({ profile: p, filters: [NBZ, NB3, HA3] });
+      expect(narrowbandHours(i).needed).toEqual(['SII']);
+      const plan = planModes(i, ['RGB', mode]);
+      expect(reasonOf(plan, mode)).toBe('The IDAS NBZ II brings no line this target needs.');
+      expect(modeOf(plan, 'RGB')).toEqual({ mode: 'RGB', status: 'ready', estimate: false, minutes: { BROADBAND: 120 } });
+      expect(minutes(plan)).toEqual({ BROADBAND: 120 });
+      expect(plan.warnings).toEqual([]);
+    }
+  });
+  it('names the gear’s own filter when it brings no needed line', () => {
+    const p = planModes(input({ profile: profile({ SII: 1 }), filters: [LEX, NB3] }), BOTH);
+    for (const m of BOTH) expect(reasonOf(p, m)).toBe('The Optolong L-eXtreme brings no line this target needs.');
   });
   it('a target whose SII is under the cut still splits for SHO, as the S2 plan does', () => {
     const i = input({ profile: M42, surfaceBrightnessMu: 20 });

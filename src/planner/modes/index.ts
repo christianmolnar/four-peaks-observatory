@@ -142,6 +142,8 @@ export function planModes(input: NbInput, selected: readonly ModeId[]): ModePlan
       const alone = result.filters.find((f) => f.filterId === nbz.id)?.standaloneMin ?? 0;
       return alone > 0 ? ready(false, { NBZ_II: alone }) : refused(`No ${nbz.name} time is recommended for this target.`);
     }
+    // The NBZ II gets no share of a split for a target that needs none of its lines.
+    if (!result.needed.some((l) => has(nbz, LINE_NM[l]))) return refused(`The ${nbz.name} brings no line this target needs.`);
     const total = pairTotal(input, [nbz, filters.NB3_PM as NbFilterInput]);
     if (total === 0) return refused('No narrowband time is recommended for this target.');
     if (total < 2 * STEP_MIN) return refused('Too little narrowband time to split between two filters.');
