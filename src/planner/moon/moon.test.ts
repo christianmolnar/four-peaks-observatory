@@ -1,3 +1,4 @@
+import * as Astronomy from 'astronomy-engine';
 import { moonSeparation } from '../astro';
 import type { Site } from '../astro';
 import { tonightsNight } from '../plan';
@@ -101,8 +102,8 @@ describe('night verdict', () => {
     expect([P, S]).toEqual([50, 0.5]);
   });
 
-  it('warns at both thresholds, with the percent and the hours', () => {
-    expect(moonNightVerdict(50, 5, 10)).toEqual({ verdict: 'warn', reason: 'Moon 50% lit, up 5.0 of 10.0 dark hours.' });
+  it('warns at both thresholds, with the percent lit, the share up and the dark hours', () => {
+    expect(moonNightVerdict(50, 5, 10)).toEqual({ verdict: 'warn', reason: 'Moon 50% lit, up 50% of the 10.0 dark hours.' });
   });
 
   it('is fine just under the lit threshold', () => {
@@ -117,9 +118,71 @@ describe('night verdict', () => {
     expect(on('2026-11-17').verdict).toBe('warn');
     const full = on('2026-11-24');
     expect(full.verdict).toBe('warn');
-    expect(full.reason).toBe(`Moon ${Math.round(full.illuminatedPercent)}% lit, up ${(full.upHours as number).toFixed(1)} of ${(full.darkHours as number).toFixed(1)} dark hours.`);
+    expect(full.reason).toBe(`Moon ${Math.round(full.illuminatedPercent)}% lit, up 100% of the ${(full.darkHours as number).toFixed(1)} dark hours.`);
     expect(on('2026-11-09')).toMatchObject({ verdict: 'fine', reason: null });
     expect(on('2026-11-16')).toMatchObject({ verdict: 'fine', reason: null });
+  });
+});
+
+describe('night warn sentence', () => {
+  const said = (upHours: number, darkHours: number) => moonNightVerdict(70, upHours, darkHours).reason;
+
+  it('never reads under half on a warned night (Phoenix 2026-08-21: up 3.9489 of 7.8615 h)', () => {
+    expect(said(3.9489, 7.8615)).toBe('Moon 70% lit, up 50% of the 7.9 dark hours.');
+  });
+
+  it.each([
+    [0.01, 'Moon 70% lit, up 100% of a dark window under 2 minutes long.'],
+    [0.018, 'Moon 70% lit, up 100% of a dark window under 2 minutes long.'],
+    [0.025, 'Moon 70% lit, up 100% of the 2 dark minutes.'],
+    [0.047, 'Moon 70% lit, up 100% of the 3 dark minutes.'],
+    [0.5, 'Moon 70% lit, up 100% of the 30 dark minutes.'],
+    // 59.4 minutes stays in minutes; 59.52 would round to 60, so it is given in hours.
+    [0.99, 'Moon 70% lit, up 100% of the 59 dark minutes.'],
+    [0.992, 'Moon 70% lit, up 100% of the 1.0 dark hours.'],
+    [1, 'Moon 70% lit, up 100% of the 1.0 dark hours.'],
+    [1.01, 'Moon 70% lit, up 100% of the 1.0 dark hours.'],
+  ])('a dark window of %s h reads sensibly', (hours, sentence) => {
+    expect(said(hours, hours)).toBe(sentence);
+  });
+
+  it('agrees with the verdict for dark windows from 0.01 to 14 h, at and just above half', () => {
+    const wrong: string[] = [];
+    for (let i = 10; i <= 14000; i++) {
+      const dark = i / 1000;
+      for (const share of [0.5, 0.500001, 0.5023, 0.51, 1]) {
+        const up = dark * share;
+        const reason = said(up, dark) as string;
+        const m = /^Moon 70% lit, up (\d+)% of (?:the (\d+) dark (minutes)|the (\d+\.\d) dark (hours)|a dark window under (2) minutes long)\.$/.exec(reason);
+        const percent = Number(m?.[1]);
+        let lengthOk = false;
+        if (m?.[3]) lengthOk = Number(m[2]) >= 2 && Number(m[2]) < 60 && Math.abs(Number(m[2]) - dark * 60) <= 0.5;
+        else if (m?.[5]) lengthOk = Number(m[4]) >= 1 && Math.abs(Number(m[4]) - dark) <= 0.05 + 1e-9;
+        else if (m?.[6]) lengthOk = dark * 60 < 2;
+        // The percent reaches half, and never claims more than the true share.
+        if (!lengthOk || percent < 50 || percent > (up / dark) * 100) wrong.push(`${up} of ${dark}: ${reason}`);
+      }
+    }
+    expect(wrong.slice(0, 5)).toEqual([]);
+  });
+});
+
+describe('two rises or two sets in one night', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  // No real night with two of one kind was found, so the almanac search is stubbed.
+  it('gives the first rise and the first set', () => {
+    const dusk = (tonightsNight(PHOENIX, '2026-11-24', ZONE).start as Date).getTime();
+    const at = (hours: number) => new Date(dusk + hours * 3600000);
+    const events: Record<number, Date[]> = { 1: [at(1), at(5)], [-1]: [at(3), at(7)] };
+    jest.spyOn(Astronomy, 'SearchRiseSet').mockImplementation((_body, _observer, direction, from) => {
+      const next = events[direction].find((t) => t >= (from as Date));
+      return next ? Astronomy.MakeTime(next) : null;
+    });
+    const m = on('2026-11-24');
+    expect(m.rise).toEqual(at(1));
+    expect(m.set).toEqual(at(3));
+    expect(m.upHours).toBeCloseTo(4, 6);
   });
 });
 

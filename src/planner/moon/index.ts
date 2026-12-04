@@ -31,9 +31,18 @@ export type MoonVerdict = { verdict: 'fine'; reason: null } | { verdict: 'warn';
 
 const FINE = { verdict: 'fine', reason: null } as const;
 
+/** The length of the dark window: minutes under an hour, so a short one never reads as zero. */
+function darkWindow(darkHours: number): string {
+  const minutes = Math.round(darkHours * 60);
+  if (minutes < 2) return 'a dark window under 2 minutes long';
+  return minutes < 60 ? `the ${minutes} dark minutes` : `the ${darkHours.toFixed(1)} dark hours`;
+}
+
 export function moonNightVerdict(illuminatedPercent: number, upHours: number, darkHours: number): MoonVerdict {
   if (illuminatedPercent < MOON_NIGHT_WARN_PERCENT || upHours / darkHours < MOON_NIGHT_WARN_UP_SHARE) return FINE;
-  return { verdict: 'warn', reason: `Moon ${Math.round(illuminatedPercent)}% lit, up ${upHours.toFixed(1)} of ${darkHours.toFixed(1)} dark hours.` };
+  // The share is given as a percent, rounded down: never above the truth, and never under half on a warned night.
+  const upPercent = Math.floor((upHours / darkHours) * 100);
+  return { verdict: 'warn', reason: `Moon ${Math.round(illuminatedPercent)}% lit, up ${upPercent}% of ${darkWindow(darkHours)}.` };
 }
 
 /** `separationDeg` null: the Moon is never up in the dark hours. */
@@ -61,7 +70,7 @@ export type MoonNight = MoonVerdict & {
   phaseName: ReturnType<typeof moonPhaseName>;
   /** At the middle of the dark hours, or at the local midnight after the date when there are none. */
   illuminatedPercent: number;
-  /** Moonrise and moonset between dusk and dawn; null when there is none then. */
+  /** Moonrise and moonset between dusk and dawn; null when there is none then. With two rises or two sets in one night, the first of each. */
   rise: Date | null;
   set: Date | null;
   /** 0 when it never gets dark; null in a polar night. */
