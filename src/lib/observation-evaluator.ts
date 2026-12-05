@@ -171,13 +171,16 @@ export function evaluateObservingCondition(
 
     case 'weighted':
       // 3-factor weighted average using factor weights from UI
-      // Use provided factor weights - no hardcoded defaults
-      const weights = {
+      // Use provided factor weights; with none (or all zero), weight the factors equally
+      const provided = {
         cloudCover: factorWeights?.cloudCover || 0,
         transparency: factorWeights?.transparency || 0,
-        seeing: factorWeights?.seeing || 0  
+        seeing: factorWeights?.seeing || 0
       };
-      
+      const weights = Object.values(provided).some(weight => weight > 0)
+        ? provided
+        : { cloudCover: 1, transparency: 1, seeing: 1 };
+
       console.log('[Evaluator] Using factor weights:', weights);
       
       let weightedSum = 0;
