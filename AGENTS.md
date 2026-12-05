@@ -46,4 +46,4 @@ Global laws and working conventions also apply: `~/Token/laws.md`,
 
 `docs/context/` and `scripts/agent-context.sh` were a Copilot-era session
 context system (last touched 2026-07-19). Don't load or maintain them; Claude
-Code memory replaces them. `GEMINI.md` predates this file.
+Code memory replaces them.
