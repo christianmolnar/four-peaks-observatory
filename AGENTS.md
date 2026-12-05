@@ -38,8 +38,9 @@ Global laws and working conventions also apply: `~/Token/laws.md`,
 
 - `npm run dev` (Turbopack; only when asked), `npm run lint`,
   `npm run verify` (lint + production build via `scripts/production-build.sh`).
-- Tests: Jest (`jest.config.js`), `npx jest`. Suites live in `__tests__/`
-  (a partial duplicate `tests/` folder also exists).
+- Tests: Jest, `npm test` runs both configs: `src/planner/jest.config.js`
+  (planner suites, next to their code), then `jest.config.js` (suites in
+  `__tests__/`; `npx jest` runs only these).
 - Husky runs lint on commit.
 
 ## Legacy
