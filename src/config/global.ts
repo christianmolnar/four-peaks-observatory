@@ -45,7 +45,8 @@ export const subNavigationConfig = {
   ],
   '/resources': [
     { label: 'Astronomy & Astrophotography', href: '/resources/astronomy-astrophotography' },
-    { label: 'Mindfulness & Wellbeing', href: '/resources/mindfulness' }
+    { label: 'Mindfulness & Wellbeing', href: '/resources/mindfulness' },
+    { label: 'PixInsight Processing Flows', href: '/resources/pixinsight' }
   ],
   '/smart-telescopes': [
     { label: 'ZWO SeeStar S50', href: '/smart-telescopes/zwo-seestar-s50' },
@@ -272,6 +273,13 @@ export const resourcesConfig = {
       backgroundImage: '/images/astrophotography/deep-sky/nebulas/North America and The Pelican.jpg',
       description: 'Guides, tools, and communities for exploring the cosmos',
       imageFolder: 'resources/astronomy-astrophotography'
+    },
+    {
+      title: 'PixInsight Processing Flows',
+      href: '/resources/pixinsight',
+      backgroundImage: '/images/astrophotography/deep-sky/Hubble-Palette/NGC7000 and IC5070-2.jpg',
+      description: 'From stacked masters to natural color, HOO and Hubble Palette images',
+      imageFolder: 'resources/pixinsight'
     },
     {
       title: 'Mindfulness & Wellbeing',
