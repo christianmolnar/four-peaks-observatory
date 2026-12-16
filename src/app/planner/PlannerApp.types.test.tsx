@@ -13,7 +13,9 @@ import { DEFAULT_MIN_ALTITUDE, MAX_MY_PLAN, MY_PLAN_KEY, SELECTION_KEY, samplePr
 import { inSizeBand } from '@/planner/plan/rank';
 import { TYPE_GROUPS } from '@/planner/plan/type-groups';
 import PlannerApp from './PlannerApp';
-import { fakeCatalog, fakeWorkerRanker, listRows, openGear, openPlanTab, ready, resetAll, rowNames, showAll, storedPlan } from './testkit';
+import { fakeCatalog, fakeWorkerRanker, listRows, openGear, openPlanTab, ready, resetAll, rowNames, showAll, storedPlan, pinClock } from './testkit';
+
+pinClock();
 
 // "Best [type] tonight": the Type selector over the catalog's real types, each ranked over the whole catalog.
 

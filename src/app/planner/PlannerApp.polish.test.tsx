@@ -8,7 +8,9 @@ import { tonightsNight } from '@/planner/plan';
 import { MY_PLAN_KEY, sampleProfile } from '@/planner/state';
 import PlannerApp from './PlannerApp';
 import { addDays } from './catalogText';
-import { chooseMore, listRows, pageProps, planRowItems, ready } from './testkit';
+import { chooseMore, listRows, pageProps, planRowItems, ready, pinClock } from './testkit';
+
+pinClock();
 
 // Round 3: the sticky strip, quick dates, dates in words, the Moon note, "Change or find a site", chevrons, one overflow menu,
 // and the detail's score parts adding up.

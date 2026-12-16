@@ -6,7 +6,9 @@ import userEvent from '@testing-library/user-event';
 import { ITINERARY_KEY } from '@/planner/itinerary';
 import { MY_PLAN_KEY, sampleProfile } from '@/planner/state';
 import PlannerApp from './PlannerApp';
-import { openDetails, pageProps, ready, storedPlan, timelineSlots } from './testkit';
+import { openDetails, pageProps, ready, storedPlan, timelineSlots, pinClock } from './testkit';
+
+pinClock();
 
 // The night, on the open plan's cards: each card is one slot, the plan's targets in the plan's order
 // (C11 + 0.7x reducer + ASI533MC, the evening of 2026-12-15). Old saved itineraries reach it by moving into a plan.

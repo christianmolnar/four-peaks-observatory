@@ -11,6 +11,23 @@ import type { WorkerLike } from '@/planner/tonight';
 import { createWorkerHandler } from '@/planner/tonight/handler';
 import type { WorkerRequest, WorkerResponse } from '@/planner/tonight/handler';
 
+/**
+ * For a suite whose fixtures are written for the evening of 2026-12-15 as a night still ahead: every test starts on 2026-12-01, so the
+ * day the suite is run on changes nothing. Only `Date` is faked; timers stay real, so waiting and user events work as usual. A test that
+ * installs its own fake timers and clock still can.
+ */
+export const pinClock = (): void => {
+  beforeEach(() => {
+    jest.useFakeTimers({
+      now: new Date('2026-12-01T19:00:00Z'),
+      doNotFake: ['hrtime', 'nextTick', 'performance', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame', 'requestIdleCallback', 'cancelIdleCallback', 'setImmediate', 'clearImmediate', 'setInterval', 'clearInterval', 'setTimeout', 'clearTimeout'],
+    });
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+};
+
 /** An OpenNGC extract of exactly these objects, as the file served at CATALOG_URL has them. */
 export const extractOf = (objects: readonly CatalogObject[]) => ({
   format: 1,

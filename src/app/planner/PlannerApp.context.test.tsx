@@ -6,7 +6,9 @@ import userEvent from '@testing-library/user-event';
 import { ITINERARY_KEY } from '@/planner/itinerary';
 import { PROFILE_KEY, SELECTION_KEY, defaultTonightDate, sampleProfile } from '@/planner/state';
 import PlannerApp from './PlannerApp';
-import { openGear, openGearItem, openPlanTab, pageProps, ready, resetAll, storedPlans } from './testkit';
+import { openGear, openGearItem, openPlanTab, pageProps, ready, resetAll, storedPlans, pinClock } from './testkit';
+
+pinClock();
 
 // Nothing is asked twice: the sky darkness belongs to the site, the page opens on the gear last chosen,
 // and the wording follows the date picked.

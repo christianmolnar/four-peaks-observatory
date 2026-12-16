@@ -9,7 +9,9 @@ import { createTonightRanker } from '@/planner/tonight';
 import { MY_PLAN_KEY, SELECTION_KEY, sampleProfile } from '@/planner/state';
 import { PLANS_KEY } from '@/planner/state/plans';
 import PlannerApp from './PlannerApp';
-import { fakeCatalog, fakeWorkerRanker, listRows, openGear, planRowItems, openPlanTab, ready, resetAll, rowName, rowNames, showAll, storedPlan, timelineSlots } from './testkit';
+import { fakeCatalog, fakeWorkerRanker, listRows, openGear, planRowItems, openPlanTab, ready, resetAll, rowName, rowNames, showAll, storedPlan, timelineSlots, pinClock } from './testkit';
+
+pinClock();
 
 // The page over the whole catalog: tonight's list from the worker, the search, the open plan, the night timeline that reads it.
 // The catalog is the curated 25 plus the objects below; the worker is a fake that runs the real ranking and answers when told to.

@@ -5,7 +5,9 @@ import { render, screen, cleanup, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { sampleProfile } from '@/planner/state';
 import PlannerApp from './PlannerApp';
-import { listRows, pageProps, ready, rowName, rowNames } from './testkit';
+import { listRows, pageProps, ready, rowName, rowNames, pinClock } from './testkit';
+
+pinClock();
 
 // The solar-system rows of the list: what the old Planets section showed now opens from the row. The planetary train (C11 + ASI676MC)
 // is picked by id where a test needs its numbers; the sample opens on a deep-sky train. 2026-12-15: Mercury is below the horizon all
