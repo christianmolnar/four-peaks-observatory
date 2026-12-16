@@ -7,7 +7,9 @@ import { ITINERARY_KEY } from '@/planner/itinerary';
 import { MY_PLAN_KEY, defaultTonightDate, sampleProfile } from '@/planner/state';
 import { MAX_PLANS, PLANS_KEY, listBackups } from '@/planner/state/plans';
 import PlannerApp from './PlannerApp';
-import { openControls, openGear, openPart, openPlanTab, pageProps, planRowItems, planSwitch, ready, storedPlan, storedPlans, timelineSlots } from './testkit';
+import { openControls, openGear, openPart, openPlanTab, pageProps, planRowItems, planSwitch, ready, storedPlan, storedPlans, timelineSlots, pinClock } from './testkit';
+
+pinClock();
 
 // The plans: the My plans bar, the open plan owning the strip's date, site and train, the two tabs, the header sign-in,
 // and what the page no longer has.

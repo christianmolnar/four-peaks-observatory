@@ -5,7 +5,9 @@ import { render, screen, cleanup, act, fireEvent, within } from '@testing-librar
 import { ITINERARY_KEY } from '@/planner/itinerary';
 import { SELECTION_KEY, defaultTonightDate, sampleProfile } from '@/planner/state';
 import PlannerApp from './PlannerApp';
-import { listRows, pageProps, ready } from './testkit';
+import { listRows, pageProps, ready, pinClock } from './testkit';
+
+pinClock();
 
 // Every "tonight" on the page follows the date picked, and the date follows the clock on a page left open.
 
