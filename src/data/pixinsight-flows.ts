@@ -16,6 +16,10 @@ export interface PixelMath {
   code: string;
 }
 
+/** Shown once before the first PixelMath box of the preparation and of each flow. */
+export const PIXELMATH_IDENTIFIER_NOTE =
+  'In PixelMath, create each output as a new image with the identifier shown in the box label (for example, R_NEW).';
+
 export interface Step {
   text: string;
   math?: PixelMath[];

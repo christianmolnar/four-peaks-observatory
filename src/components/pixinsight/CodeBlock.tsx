@@ -30,7 +30,7 @@ export default function CodeBlock({ label, code }: PixelMath) {
           {status}
         </button>
       </div>
-      <pre className="overflow-x-auto px-3 py-2.5 text-sm text-yellow-200">
+      <pre className="whitespace-pre-wrap px-3 py-2.5 text-sm text-yellow-200 [overflow-wrap:anywhere]">
         <code>{code}</code>
       </pre>
     </div>

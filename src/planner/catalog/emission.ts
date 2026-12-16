@@ -77,8 +77,10 @@ const knotsOf = (source: string, confidence: 'amateur' | 'type-default'): Partia
   confidence,
   knotsOnly: true,
 });
-const SPIRAL_SOURCE = 'Typical for a star-forming spiral, not measured for this galaxy (Kennicutt 1998, arXiv:astro-ph/9807187)';
-const knotsType = (): Partial<EmissionProfile> => knotsOf(SPIRAL_SOURCE, 'type-default');
+const typicalFor = (kind: 'spiral' | 'galaxy'): string => `Typical for a star-forming ${kind}, not measured for this galaxy (Kennicutt 1998, arXiv:astro-ph/9807187)`;
+const knotsType = (): Partial<EmissionProfile> => knotsOf(typicalFor('spiral'), 'type-default');
+/** For irregulars and starbursts, which are not spirals. */
+const knotsTypeNotSpiral = (): Partial<EmissionProfile> => knotsOf(typicalFor('galaxy'), 'type-default');
 
 const REFLECTION: Partial<EmissionProfile> = {
   lines: {},
@@ -170,17 +172,17 @@ export const OBJECT_OVERRIDES: Record<string, Partial<EmissionProfile>> = {
   ngc55: knotsType(),
   ngc247: knotsType(),
   ic342: knotsType(),
-  ngc4449: knotsType(),
+  ngc4449: knotsTypeNotSpiral(),
   ngc4631: knotsType(),
   ngc4559: knotsType(),
-  ngc4038: knotsType(),
-  ngc4039: knotsType(),
-  ngc6822: knotsType(),
-  ic1613: knotsType(),
+  ngc4038: knotsTypeNotSpiral(),
+  ngc4039: knotsTypeNotSpiral(),
+  ngc6822: knotsTypeNotSpiral(),
+  ic1613: knotsTypeNotSpiral(),
   ngc1097: knotsType(),
   ngc7479: knotsType(),
   ngc6744: knotsType(),
-  ngc4236: knotsType(),
+  ngc4236: knotsTypeNotSpiral(),
   ngc7331: knotsType(),
 };
 
