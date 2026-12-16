@@ -45,6 +45,13 @@ describe('emission profiles', () => {
     for (const id of ['ngc4486', 'ngc4472', 'ngc4649', 'ngc3623x']) expect(emissionProfileFor(id, 'galaxy')!.knotsOnly).toBeUndefined();
   });
 
+  it('calls only spirals spirals: irregulars and starbursts say star-forming galaxy', () => {
+    for (const id of ['ic1613', 'ngc6822', 'ngc4449', 'ngc4236', 'ngc4038', 'ngc4039']) {
+      expect([id, OBJECT_OVERRIDES[id]?.source]).toEqual([id, 'Typical for a star-forming galaxy, not measured for this galaxy (Kennicutt 1998, arXiv:astro-ph/9807187)']);
+    }
+    for (const id of ['m31', 'm51', 'ngc253', 'ngc891']) expect(OBJECT_OVERRIDES[id]?.source).toMatch(/^Typical for a star-forming spiral, /);
+  });
+
   it('a measured override beats the type default', () => {
     const m42 = emissionProfileFor('m42', 'nebula')!;
     expect(m42.confidence).toBe('measured');
