@@ -9,6 +9,7 @@ import {
   FILTERS,
   FLOW_PICKER,
   OBJECT_TYPES,
+  PIXELMATH_IDENTIFIER_NOTE,
   PIXINSIGHT_PATHS,
   PREPARATION,
   QUALITY_RULES,
@@ -34,6 +35,8 @@ function Panel({ id, title, children }: { id: string; title: string; children: R
 }
 
 const linkClass = 'text-yellow-400 underline underline-offset-4';
+
+const FIRST_MATH_STEP = PREPARATION.find((step) => step.math);
 
 export default function PixInsightStartPage() {
   return (
@@ -107,6 +110,7 @@ export default function PixInsightStartPage() {
             <li key={step.title} className="min-w-0">
               <h3 className="mb-2 text-lg tracking-wide text-yellow-400">{step.title}</h3>
               <Bullets items={step.points} />
+              {step === FIRST_MATH_STEP && <p className="mt-2 text-white/70">{PIXELMATH_IDENTIFIER_NOTE}</p>}
               {step.math?.map((math) => <CodeBlock key={math.label} {...math} />)}
             </li>
           ))}

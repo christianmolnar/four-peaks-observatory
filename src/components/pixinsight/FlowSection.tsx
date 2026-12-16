@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import CodeBlock from './CodeBlock';
 import FlowDiagram from './FlowDiagram';
-import { PREPARE_HREF, type Flow } from '@/data/pixinsight-flows';
+import { PIXELMATH_IDENTIFIER_NOTE, PREPARE_HREF, type Flow } from '@/data/pixinsight-flows';
 
 function Heading({ children }: { children: React.ReactNode }) {
   return <h3 className="mt-8 mb-3 text-lg tracking-[0.1em] text-yellow-400">{children}</h3>;
@@ -19,6 +19,7 @@ export function Bullets({ items }: { items: string[] }) {
 }
 
 export default function FlowSection({ flow }: { flow: Flow }) {
+  const firstMath = flow.steps.find((step) => step.math);
   return (
     <section id={flow.id} className="scroll-mt-40 rounded-xl border border-white/10 bg-black/70 p-4 sm:p-8">
       <h2 className="text-2xl tracking-wide text-white md:text-3xl">{flow.title}</h2>
@@ -43,6 +44,7 @@ export default function FlowSection({ flow }: { flow: Flow }) {
                 </Link>
               </>
             )}
+            {step === firstMath && <p className="mt-2 text-white/70">{PIXELMATH_IDENTIFIER_NOTE}</p>}
             {step.math?.map((math) => <CodeBlock key={math.label} {...math} />)}
           </li>
         ))}

@@ -114,6 +114,36 @@ describe('PixInsight flow pages', () => {
     expect(hrefs(nav)).toEqual(flows.map((f) => `#${f.id}`));
   });
 
+  const IDENTIFIER = /identifier shown in the box label \(for example, R_NEW\)/g;
+  const mentions = (el: Element) => (el.textContent ?? '').match(IDENTIFIER)?.length ?? 0;
+  const precedesFirstBox = (el: Element) => {
+    const text = el.textContent ?? '';
+    return text.search(IDENTIFIER) < text.indexOf('PixelMath: ');
+  };
+
+  it.each(FLOWS)('flow $id says once, before its first PixelMath box, which identifier to give the output', (flow) => {
+    const { container } = render(<flow.Page />);
+    const section = container.querySelector(`#${flow.id}`) as HTMLElement;
+    expect(mentions(section)).toBe(1);
+    expect(precedesFirstBox(section)).toBe(true);
+  });
+
+  it('says the identifier sentence once in the shared preparation, before its first PixelMath box', () => {
+    const { container } = render(<StartHerePage />);
+    const prep = container.querySelector('#prepare') as HTMLElement;
+    expect(mentions(prep)).toBe(1);
+    expect(precedesFirstBox(prep)).toBe(true);
+  });
+
+  it('wraps a long expression instead of cutting it off, leaving the text unchanged', () => {
+    const { container } = render(<NaturalColorPage />);
+    for (const pre of Array.from(container.querySelectorAll('pre'))) {
+      expect(pre.className).toContain('whitespace-pre-wrap');
+      expect(pre.className).toContain('[overflow-wrap:anywhere]');
+    }
+    expect(codeIn(container.querySelector('#rgb-ha-oiii-sii') as Element)).toContain('~((~RGB_Enhanced_Starless)*(~RGB_Stars))');
+  });
+
   it('copies exactly the shown expression', async () => {
     const writeText = jest.fn().mockResolvedValue(undefined);
     Object.assign(navigator, { clipboard: { writeText } });
