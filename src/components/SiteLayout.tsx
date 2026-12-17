@@ -35,6 +35,11 @@ export default function SiteLayout({ children, slim = false }: SiteLayoutProps) 
     if (segments[0] === 'smart-telescopes') {
       return '/smart-telescopes';
     }
+
+    // For resources paths like /resources/pixinsight/narrowband, return /resources
+    if (segments[0] === 'resources') {
+      return '/resources';
+    }
     
     return path;
   };
@@ -60,6 +65,12 @@ export default function SiteLayout({ children, slim = false }: SiteLayoutProps) 
     // For smart-telescopes, show sub-navigation on leaf pages like /smart-telescopes/zwo-seestar-s50
     // Don't show on the category page /smart-telescopes
     if (segments.length >= 2 && segments[0] === 'smart-telescopes') {
+      return true;
+    }
+
+    // For resources, show sub-navigation on pages like /resources/pixinsight
+    // Don't show on the category page /resources
+    if (segments.length >= 2 && segments[0] === 'resources') {
       return true;
     }
     

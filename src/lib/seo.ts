@@ -37,7 +37,7 @@ export function generateMetadata(config: SEOConfig): Metadata {
     "astronomy",
     "telescope",
     "Fountain Hills",
-    "Washington",
+    "Arizona",
     "observatory",
     "celestial photography",
     "space photography",

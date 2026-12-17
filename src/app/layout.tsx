@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     "nebula",
     "galaxy",
     "Fountain Hills",
-    "Washington",
+    "Arizona",
     "observatory",
     "celestial photography",
     "space photography",
@@ -42,7 +42,8 @@ export const metadata: Metadata = {
   publisher: "Four Peaks Observatory",
   metadataBase: new URL("https://www.fourpeaksobservatory.com"),
   alternates: {
-    canonical: "/",
+    // "./" resolves against each page's own path, so every page that inherits this is its own canonical.
+    canonical: "./",
   },
   openGraph: {
     type: "website",
