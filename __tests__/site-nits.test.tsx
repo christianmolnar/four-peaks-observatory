@@ -98,12 +98,19 @@ describe('Resources submenu', () => {
   });
 
   // jsdom has no layout: plain centering would push the first link off a phone screen, where no scroll reaches it.
-  it('centers the strip only while it fits', () => {
-    pathname = '/resources/mindfulness';
+  // Only Resources gets safe centering; the other sections' strips are design-protected.
+  it.each([
+    ['/resources/mindfulness', true],
+    ['/astrophotography/deep-sky/galaxies', false],
+    ['/astrophotography/solar-system/lunar', false],
+    ['/terrestrial/yellowstone', false],
+    ['/smart-telescopes/zwo-seestar-s50', false],
+  ])('on %s safe centering is %s', (route, safe) => {
+    pathname = route;
     render(<SiteLayout>page</SiteLayout>);
-    const list = strip()!.closest('ul')!;
-    expect(list.className).toContain('[justify-content:safe_center]');
-    expect(list.classList.contains('justify-center')).toBe(false);
+    const list = document.querySelector('ul.overflow-x-auto')!;
+    expect(list.classList.contains('[justify-content:safe_center]')).toBe(safe);
+    expect(list.classList.contains('justify-center')).toBe(!safe);
   });
 
   it('stays off the /resources category page, like the other sections', () => {
