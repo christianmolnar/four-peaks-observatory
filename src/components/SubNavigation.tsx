@@ -36,7 +36,7 @@ export default function SubNavigation({ items }: SubNavigationProps) {
         <div className="max-w-5xl mx-auto px-4 md:px-6">
           <div className="py-1 md:py-1.5">
             {/* DESIGN-PROTECTED: Layout - Single line, no wrap, smaller than main nav */}
-            <ul className="flex items-center justify-center flex-nowrap gap-3 md:gap-6 overflow-x-auto">
+            <ul className="flex items-center [justify-content:safe_center] flex-nowrap gap-3 md:gap-6 overflow-x-auto">
               {items.map((item) => {
                 const isActive = pathname === item.href;
                 return (
