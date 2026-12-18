@@ -4,9 +4,11 @@ import Navigation from '@/components/Navigation';
 import LatestCapturesCarousel from '@/components/LatestCapturesCarousel';
 import ClearSkyClockEmbed from '@/components/ClearSkyClockEmbed';
 import { globalConfig } from '@/config/global';
+import { readLatestCaptures } from '@/lib/latest-captures';
 
-export default function Home() {
+export default async function Home() {
   const { homepage } = globalConfig;
+  const captures = await readLatestCaptures();
 
   return (
     <>
@@ -78,7 +80,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <LatestCapturesCarousel />
+          {captures.length > 0 && <LatestCapturesCarousel images={captures} />}
           {/* Clear Sky Clock Embed */}
           <div className="mt-12">
             <ClearSkyClockEmbed />

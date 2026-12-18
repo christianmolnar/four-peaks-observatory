@@ -73,6 +73,8 @@ export const homepageConfig = {
   },
   latestCaptures: {
     title: 'LATEST CAPTURES',
+    /** How many of the newest deep-sky photos the carousel shows. */
+    count: 12,
     subtitle: 'Fresh out of the oven. Careful. The plate is very hot!',
     backgroundImage: '/images/hero/m45-hero.jpg',
     showClearSkyClock: false
