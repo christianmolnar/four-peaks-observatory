@@ -38,7 +38,7 @@ interface ImageMetadata {
 }
 
 /** Concatenates non-blank ota / camera / mount into a display string, e.g.
- *  "William Optics Zenithstar 81 · ZWO ASI533MC · ZWO AM5N"
+ *  "William Optics Zenithstar 73 · ZWO ASI533MC · ZWO AM5N"
  *  Falls back to the legacy `equipment` field if no split fields are set. */
 function buildEquipmentString(img: ImageMetadata): string {
   const parts = [img.ota, img.camera, img.mount].filter(s => s && s.trim());

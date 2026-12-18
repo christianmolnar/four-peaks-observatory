@@ -30,7 +30,7 @@
   - [x] Elevation updated to 617 feet (accurate for 28430 316th Way SE)
   - [x] Equipment organized with proper categorization:
     - ZWO AM5N Mount
-    - OTA's: William Optics Zenithstar 81 - Meade 8" ACF SCT
+    - OTA's: William Optics Zenithstar 73 - Meade 8" ACF SCT
     - Cameras: ZWO ASI 2600MC DUO, 533MC, 676MC and 462MC
     - Seestar S50 Smart Telescope
     - Seestar S30 Smart Telescope
