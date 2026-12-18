@@ -28,8 +28,8 @@ interface SubNavigationProps {
  */
 export default function SubNavigation({ items }: SubNavigationProps) {
   const pathname = usePathname();
-  // The Resources strip is wider than a phone: plain centering would hide its first link.
-  const justify = pathname.startsWith('/resources/') ? '[justify-content:safe_center]' : 'justify-center';
+  // The Resources and Deep Sky strips are wider than a phone: plain centering would hide its first link.
+  const justify = pathname.startsWith('/resources/') || pathname.startsWith('/astrophotography/deep-sky/') ? '[justify-content:safe_center]' : 'justify-center';
 
   return (
     <>

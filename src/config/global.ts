@@ -31,7 +31,8 @@ export const subNavigationConfig = {
     { label: 'Nebulas', href: '/astrophotography/deep-sky/nebulas' },
     { label: 'Star Clusters', href: '/astrophotography/deep-sky/star-clusters' },
     { label: 'Hubble Palette', href: '/astrophotography/deep-sky/hubble-palette' },
-    { label: 'Wide Field', href: '/astrophotography/deep-sky/wide-field' }
+    { label: 'Wide Field', href: '/astrophotography/deep-sky/wide-field' },
+    { label: 'Messier', href: '/astrophotography/deep-sky/messier' }
   ],
   '/astrophotography/solar-system': [
     { label: 'Solar', href: '/astrophotography/solar-system/solar' },
@@ -118,8 +119,29 @@ export const deepSkyConfig = {
       backgroundImage: '/images/astrophotography/deep-sky/wide-field/Orion-wide-death-valley.jpg',
       description: 'Expansive views of constellations and star fields',
       imageFolder: 'astrophotography/deep-sky/wide-field'
+    },
+    {
+      title: 'Messier',
+      href: '/astrophotography/deep-sky/messier',
+      backgroundImage: '/images/astrophotography/deep-sky/galaxies/M31.jpg',
+      description: 'The 110 objects of Messier\u2019s catalogue, and how many I have captured',
+      imageFolder: 'astrophotography/deep-sky'
     }
   ]
+};
+
+// Messier page: background photo and the portrait of Charles Messier.
+// Public domain (Wikimedia Commons, Public Domain Mark 1.0). An empty `src` drops the portrait slot.
+export const messierConfig = {
+  title: 'Messier Objects',
+  backgroundImage: '/images/astrophotography/deep-sky/star-clusters/M45 - Pleiades.jpg',
+  portrait: {
+    src: '/images/assets/charles-messier-1802.jpg',
+    width: 846,
+    height: 1113,
+    alt: 'Engraved portrait of Charles Messier at about age 71, drawn from life in 1801',
+    credit: 'Charles Messier, engraving after Jean Henri Cless, 1802. Wikimedia Commons, public domain.'
+  }
 };
 
 // Solar System Categories Configuration
@@ -549,6 +571,7 @@ export const globalConfig = {
   subNavigation: subNavigationConfig,
   homepage: homepageConfig,
   deepSky: deepSkyConfig,
+  messier: messierConfig,
   solarSystem: solarSystemConfig,
   celestialEvents: celestialEventsConfig,
   terrestrial: terrestrialConfig,

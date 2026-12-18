@@ -98,10 +98,11 @@ describe('Resources submenu', () => {
   });
 
   // jsdom has no layout: plain centering would push the first link off a phone screen, where no scroll reaches it.
-  // Only Resources gets safe centering; the other sections' strips are design-protected.
+  // Resources and Deep Sky (six items) get safe centering; the other sections' strips are design-protected.
   it.each([
     ['/resources/mindfulness', true],
-    ['/astrophotography/deep-sky/galaxies', false],
+    ['/astrophotography/deep-sky/galaxies', true],
+    ['/astrophotography/deep-sky/messier', true],
     ['/astrophotography/solar-system/lunar', false],
     ['/terrestrial/yellowstone', false],
     ['/smart-telescopes/zwo-seestar-s50', false],
