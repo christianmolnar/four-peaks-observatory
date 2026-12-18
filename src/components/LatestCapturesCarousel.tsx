@@ -3,24 +3,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
-import metadata from '@/data/metadata.json';
-
-interface ImageData {
-  src: string;
-  alt: string;
-  filename: string;
-  catalogDesignation: string;
-  objectName: string;
-  location: string;
-  // Split equipment fields (new)
-  ota?: string;
-  camera?: string;
-  mount?: string;
-  // Legacy combined field (fallback)
-  equipment: string;
-  exposure: string;
-  description?: string;
-}
+import type { LatestCapture } from '@/lib/latest-captures';
 
 /** Concatenates non-blank ota / camera / mount, falls back to equipment string */
 function buildEquipmentString(img: { ota?: string; camera?: string; mount?: string; equipment: string }): string {
@@ -29,29 +12,7 @@ function buildEquipmentString(img: { ota?: string; camera?: string; mount?: stri
   return img.equipment?.trim() || '';
 }
 
-// Dynamically import all images from the featured folder
-function getFeaturedImages(): ImageData[] {
-  // @ts-expect-error - require.context is a webpack-specific function
-  const context = require.context('../../public/images/astrophotography/featured', false, /\.(jpg|jpeg|png|avif|webp)$/);
-  return context.keys().map((key: string) => {
-    const src = key.replace(/^\./, '/images/astrophotography/featured');
-    const filename = src.split('/').pop() || '';
-    const alt = filename.replace(/[-_]/g, ' ').replace(/\.[^.]+$/, '') || 'Astrophotography';
-    const imageMetadata = metadata[filename as keyof typeof metadata] || {
-      catalogDesignation: '',
-      objectName: filename.replace(/[-_]/g, ' ').replace(/\.[^.]+$/, '').toUpperCase(),
-      location: 'Fountain Hills, AZ',
-      equipment: 'SeeStar S50',
-      exposure: 'Unknown'
-    };
-    return { src, alt, filename, ...imageMetadata };
-  });
-}
-
-const images = getFeaturedImages();
-
-// ...existing code...
-export default function LatestCapturesCarousel() {
+export default function LatestCapturesCarousel({ images }: { images: LatestCapture[] }) {
   const [autoScroll, setAutoScroll] = useState(true);
   const goTo = (idx: number) => setCurrent(idx);
   const [current, setCurrent] = useState(0);
@@ -325,7 +286,7 @@ export default function LatestCapturesCarousel() {
         </div>
         {/* Dots */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2 z-20">
-          {images.map((_: ImageData, idx: number) => (
+          {images.map((_, idx) => (
             <button
               key={idx}
               onClick={() => goTo(idx)}
