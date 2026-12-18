@@ -2242,7 +2242,7 @@ export default function AssetManagerPage() {
                             }
                             // Generic text-editable fields: catalogDesignation, objectName, dateTaken, location
                             // ota / camera / mount get datalist-driven dropdowns for consistency
-                            const otaOptions = ['SeeStar S50','SeeStar S30','Unistellar Odyssey','William Optics Zenithstar 81','Orion 80ED APO','Meade 8" SCT','Meade LX200 10"','Konus 8" Reflector'];
+                            const otaOptions = ['SeeStar S50','SeeStar S30','Unistellar Odyssey','William Optics Zenithstar 73','Orion 80ED APO','Meade 8" SCT','Meade LX200 10"','Konus 8" Reflector'];
                             const cameraOptions = ['ZWO ASI533MC','Nikon D5300 Astro Modified','ATIK Camera','Canon EOS'];
                             const mountOptions = ['ZWO AM5N','Meade LXD75','iOptron CEM26'];
                             const listId = colKey === 'ota' ? 'ota-list' : colKey === 'camera' ? 'camera-list' : colKey === 'mount' ? 'mount-list' : undefined;

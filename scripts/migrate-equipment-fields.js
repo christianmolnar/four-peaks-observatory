@@ -22,12 +22,12 @@ function parseEquipment(eq) {
   if (t.includes('SeeStar S30'))    return { ota: 'SeeStar S30', camera: '', mount: '' };
   if (t.includes('Unistellar'))     return { ota: 'Unistellar Odyssey', camera: '', mount: '' };
 
-  // William Optics Zenithstar 81 combos (handles the "Willliam" typo too)
+  // William Optics Zenithstar 73 combos
   if (t.toLowerCase().includes('zenithstar')) {
     const parts = t.split(',').map(s => s.trim()).filter(Boolean);
     const mount = (parts[2] || '').replace(/\s*Mount\s*$/i, '').trim();
     return {
-      ota: 'William Optics Zenithstar 81',
+      ota: 'William Optics Zenithstar 73',
       camera: parts[1] || '',
       mount,
     };

@@ -23,7 +23,6 @@ Generated on: 2025-08-25T00:56:52.277Z
 | M71.jpg | astrophotography/featured | Maple Valley, WA | ❌ | No GPS data | No GPS data |
 | M92-1.jpg | astrophotography/featured | Maple Valley, WA | ❌ | No GPS data | No GPS data |
 | NGC 7635 - M52.jpg | astrophotography/featured | Maple Valley, WA | ❌ | No GPS data | No GPS data |
-| M31-25x300sec-Tight-1600x1131.jpg | astrophotography/deep-sky/galaxies | Ravensdale, WA | ❌ | No GPS data | No GPS data |
 | M31-Final.jpg | astrophotography/deep-sky/galaxies | Ravensdale, WA | ❌ | No GPS data | No GPS data |
 | M31.jpg | astrophotography/deep-sky/galaxies | Chelan, WA | ❌ | No GPS data | No GPS data |
 | M33 - The Triangulum Galaxy.jpg | astrophotography/deep-sky/galaxies | Ravensdale, WA | ❌ | No GPS data | No GPS data |
@@ -38,7 +37,6 @@ Generated on: 2025-08-25T00:56:52.277Z
 | IC63.jpg | astrophotography/deep-sky/nebulas | Maple Valley, WA | ❌ | No GPS data | No GPS data |
 | M1 - The Crab Nebula.jpg | astrophotography/deep-sky/nebulas | Ravensdale, WA | ❌ | No GPS data | No GPS data |
 | M1.jpg | astrophotography/deep-sky/nebulas | Maple Valley, WA | ❌ | No GPS data | No GPS data |
-| M13-4.jpg | astrophotography/deep-sky/nebulas | Maple Valley, WA | ❌ | No GPS data | No GPS data |
 | M16.jpg | astrophotography/deep-sky/nebulas | Ravensdale, WA | ❌ | No GPS data | No GPS data |
 | M27-2-1.jpg | astrophotography/deep-sky/nebulas | Ravensdale, WA | ❌ | No GPS data | No GPS data |
 | M27.jpg | astrophotography/deep-sky/nebulas | Ravensdale, WA | ❌ | No GPS data | No GPS data |
@@ -66,7 +64,6 @@ Generated on: 2025-08-25T00:56:52.277Z
 | M71.jpg | astrophotography/deep-sky/star-clusters | Maple Valley, WA | ❌ | No GPS data | No GPS data |
 | M92.jpg | astrophotography/deep-sky/star-clusters | Maple Valley, WA | ❌ | No GPS data | No GPS data |
 | NGC869 and NGC884 - The Double Cluster.jpg | astrophotography/deep-sky/star-clusters | Ravensdale, WA | ❌ | No GPS data | No GPS data |
-| Double Cluster.jpg | astrophotography/deep-sky/wide-field | Maple Valley, WA | ❌ | No GPS data | No GPS data |
 | NGC 7635 - M52.jpg | astrophotography/deep-sky/wide-field | Maple Valley, WA | ❌ | No GPS data | No GPS data |
 | Orion-wide-death-valley.jpg | astrophotography/deep-sky/wide-field | Maple Valley, WA | ❌ | No GPS data | No GPS data |
 | Sadr Region.jpg | astrophotography/deep-sky/wide-field | Maple Valley, WA | ❌ | No GPS data | No GPS data |

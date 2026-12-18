@@ -28,7 +28,7 @@
   - **Compatibility**: ✅ Works with ASIAir
   - **Keep**: Yes, excellent for narrow-band deep sky imaging
   
-- **4b. William Optics Zenithstar 81**
+- **4b. William Optics Zenithstar 73**
   - **Weight**: ~4 lbs (well within limits)
   - **Compatibility**: ✅ Works with ASIAir
   - **Keep**: Yes, perfect for wide-field imaging
@@ -37,12 +37,12 @@
 - **5a. ZWO ASI 533MC (Main Camera)**
   - **Compatibility**: ✅ Native ASIAir support
   - **Current Use**: 8" SCT
-  - **Recommendation**: Move to Zenithstar 81 for better field match
+  - **Recommendation**: Move to Zenithstar 73 for better field match
   - **Keep**: Yes
 
 - **5b. ZWO ASI 676MC** 
   - **Compatibility**: ✅ Native ASIAir support
-  - **Current Use**: Zenithstar 81
+  - **Current Use**: Zenithstar 73
   - **Recommendation**: Move to 8" SCT for deeper sky objects
   - **Keep**: Yes
 
@@ -56,7 +56,7 @@
   - **Connection**: USB-A to Mini-USB cable required
   - **Workflow**: DSLR mode in ASIAir app
   - **Primary Use**: Wide field constellation and landscape astrophotography
-  - **Mounting**: Piggyback on William Optics Zenithstar 81
+  - **Mounting**: Piggyback on William Optics Zenithstar 73
   - **Benefits**: Large sensor, native color, excellent for wide field work
   - **Keep**: Yes, perfect for Plan A wide field automation
 
@@ -199,7 +199,7 @@
 ##### **🥉 GOOD: ASI533MM Pro ($600-800)**
 - **Current Recommendation**: Still excellent value
 - **Sensor**: Sony IMX533 (APS-C, 9MP)
-- **Best For**: Zenithstar 81, general deep sky work
+- **Best For**: Zenithstar 73, general deep sky work
 - **Pros**: Proven performer, good QE, reasonable price
 - **Cons**: Smaller sensor, lower resolution than newer options
 
@@ -222,7 +222,7 @@
 #### **Color Camera Options**
 
 ##### **ASI533MC Pro ($600-800)**
-- **Keep**: Perfect for Zenithstar 81 wide field color work
+- **Keep**: Perfect for Zenithstar 73 wide field color work
 - **Pairs well with**: Mono camera for ultimate flexibility
 
 ##### **ASI2600MC Pro ($1,700-1,900)**  
@@ -279,7 +279,7 @@
     - [High Point Scientific](https://highpointscientific.com): Celestron accessories
     - Supports 8" SCT telescope on main mount
   
-  - **Zenithstar 81 Dovetail**: Vixen-style 8" plate - $45-65
+  - **Zenithstar 73 Dovetail**: Vixen-style 8" plate - $45-65
     - [William Optics](https://williamoptics.com): Native WO accessories
     - [B&H Photo](https://bhphotovideo.com): Vixen dovetail plates
     - Supports WO telescope + piggyback Nikon D5300
@@ -296,7 +296,7 @@
 ### **📦 Category 2: Nikon D5300 Wide Field Setup ($200-300)**
 
 #### **2.1 Piggyback Mounting System**
-- **Piggyback Camera Mount for Zenithstar 81**: $89-120
+- **Piggyback Camera Mount for Zenithstar 73**: $89-120
   - [William Optics](https://williamoptics.com): WO-specific piggyback adapter
   - [Losmandy](https://losmandy.com): Universal piggyback mount
   - [ADM Accessories](https://admaccessories.com): High-quality camera mounting solutions
@@ -340,7 +340,7 @@
   - [Kendrick Astro](https://kendrickastro.com): 8-inch SCT dew straps
   - [Dew-Not](https://dew-not.com): Custom sizing available
 
-- **Zenithstar 81 Dew Strap**: $25-35
+- **Zenithstar 73 Dew Strap**: $25-35
   - [Kendrick Astro](https://kendrickastro.com): 3-4 inch diameter straps
   - [Astrozap](https://astrozap.com): WO-specific dew shields
 
@@ -500,19 +500,19 @@
    - Less expensive but requires more setup time
 
 #### **Nikon D5300 Wide-Field Configuration**
-1. **Piggyback Mounting on Zenithstar 81**: Primary configuration for wide field astrophotography
+1. **Piggyback Mounting on Zenithstar 73**: Primary configuration for wide field astrophotography
    - **Lens Options**: Rokinon 14mm f/2.8, Samyang 85mm f/1.4, Samyang 135mm f/2.0
    - **Use Case**: Constellation shots, wide nebula fields, Milky Way panoramas
    - **ASIAir Control**: Full integration with Plan Mode automation
 
-2. **Mount Configuration**: D5300 piggybacks on William Optics Zenithstar 81
+2. **Mount Configuration**: D5300 piggybacks on William Optics Zenithstar 73
    - Zenithstar handles main deep-sky imaging with ASI cameras
    - D5300 captures wide-field views simultaneously or in sequence
    - Both controlled by single ASIAir Plus for unified automation
 
 #### **Complete Observatory Configuration Summary**
 - **ZWO AM5N Mount**: Dual telescope platform with piggyback DSLR
-- **Primary Telescope**: William Optics Zenithstar 81 + ASI camera system
+- **Primary Telescope**: William Optics Zenithstar 73 + ASI camera system
 - **Secondary Telescope**: 8" SCT for planetary and lunar work
 - **Wide-Field System**: Nikon D5300 + lens collection piggyback on Zenithstar
 - **All Systems**: Controlled by ASIAir Plus for unattended operation

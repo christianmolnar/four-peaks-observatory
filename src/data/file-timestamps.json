@@ -132,13 +132,6 @@
     "ctimeMs": 1794761770167.8303,
     "filename": "NGC7635.jpg"
   },
-  "astrophotography/deep-sky/galaxies/M31-25x300sec-Tight-1600x1131.jpg": {
-    "mtime": "2026-11-15T16:56:10.168Z",
-    "mtimeMs": 1794761770167.8303,
-    "ctime": "2026-11-15T16:56:10.168Z",
-    "ctimeMs": 1794761770167.8303,
-    "filename": "M31-25x300sec-Tight-1600x1131.jpg"
-  },
   "astrophotography/deep-sky/galaxies/M31-Final.jpg": {
     "mtime": "2026-11-15T16:56:10.184Z",
     "mtimeMs": 1794761770183.8303,
@@ -159,13 +152,6 @@
     "ctime": "2026-11-15T16:56:10.188Z",
     "ctimeMs": 1794761770187.8303,
     "filename": "M33 - The Triangulum Galaxy.jpg"
-  },
-  "astrophotography/deep-sky/galaxies/M81 and M82 Tight-1.jpg": {
-    "mtime": "2026-11-15T16:56:10.188Z",
-    "mtimeMs": 1794761770187.8303,
-    "ctime": "2026-11-15T16:56:10.188Z",
-    "ctimeMs": 1794761770187.8303,
-    "filename": "M81 and M82 Tight-1.jpg"
   },
   "astrophotography/deep-sky/galaxies/M81 and M82-1.jpg": {
     "mtime": "2026-11-15T16:56:10.188Z",
@@ -216,20 +202,6 @@
     "ctimeMs": 1794761770247.8303,
     "filename": "pinwheel-galaxy-m101-unistellar-odyssey-2026-06-13-2.png"
   },
-  "astrophotography/deep-sky/galaxies/pinwheel-galaxy-m101-unistellar-odyssey-2026-06-13-3.png": {
-    "mtime": "2026-11-15T16:56:10.252Z",
-    "mtimeMs": 1794761770251.8303,
-    "ctime": "2026-11-15T16:56:10.252Z",
-    "ctimeMs": 1794761770251.8303,
-    "filename": "pinwheel-galaxy-m101-unistellar-odyssey-2026-06-13-3.png"
-  },
-  "astrophotography/deep-sky/galaxies/pinwheel-galaxy-m101-unistellar-odyssey-2026-06-13.png": {
-    "mtime": "2026-11-15T16:56:10.256Z",
-    "mtimeMs": 1794761770255.8303,
-    "ctime": "2026-11-15T16:56:10.256Z",
-    "ctimeMs": 1794761770255.8303,
-    "filename": "pinwheel-galaxy-m101-unistellar-odyssey-2026-06-13.png"
-  },
   "astrophotography/deep-sky/galaxies/small-magellanic-cloud-ngc292-dwarf-3-2026-09-06.jpg": {
     "mtime": "2026-11-15T16:56:10.264Z",
     "mtimeMs": 1794761770263.8303,
@@ -251,26 +223,12 @@
     "ctimeMs": 1794761770263.8303,
     "filename": "sunflower-galaxy-m63-unistellar-odyssey-2026-06-11.jpeg"
   },
-  "astrophotography/deep-sky/galaxies/sunflower-galaxy-m63-unistellar-odyssey-2026-06-12.png": {
-    "mtime": "2026-11-15T16:56:10.272Z",
-    "mtimeMs": 1794761770271.8303,
-    "ctime": "2026-11-15T16:56:10.272Z",
-    "ctimeMs": 1794761770271.8303,
-    "filename": "sunflower-galaxy-m63-unistellar-odyssey-2026-06-12.png"
-  },
   "astrophotography/deep-sky/galaxies/whirlpool-galaxy-m51-unistellar-odyssey-2026-07-01-2.png": {
     "mtime": "2026-11-15T16:56:10.276Z",
     "mtimeMs": 1794761770275.8303,
     "ctime": "2026-11-15T16:56:10.276Z",
     "ctimeMs": 1794761770275.8303,
     "filename": "whirlpool-galaxy-m51-unistellar-odyssey-2026-07-01-2.png"
-  },
-  "astrophotography/deep-sky/galaxies/whirlpool-galaxy-m51-unistellar-odyssey-2026-07-01.jpeg": {
-    "mtime": "2026-11-15T16:56:10.276Z",
-    "mtimeMs": 1794761770275.8303,
-    "ctime": "2026-11-15T16:56:10.276Z",
-    "ctimeMs": 1794761770275.8303,
-    "filename": "whirlpool-galaxy-m51-unistellar-odyssey-2026-07-01.jpeg"
   },
   "astrophotography/deep-sky/nebulas/Cepheus Large Emmission Nebula.jpg": {
     "mtime": "2026-11-15T16:56:10.284Z",
@@ -369,13 +327,6 @@
     "ctime": "2026-11-15T16:56:10.328Z",
     "ctimeMs": 1794761770327.8303,
     "filename": "M1.jpg"
-  },
-  "astrophotography/deep-sky/nebulas/M13-4.jpg": {
-    "mtime": "2026-11-15T16:56:10.332Z",
-    "mtimeMs": 1794761770331.8303,
-    "ctime": "2026-11-15T16:56:10.332Z",
-    "ctimeMs": 1794761770331.8303,
-    "filename": "M13-4.jpg"
   },
   "astrophotography/deep-sky/nebulas/M16.jpg": {
     "mtime": "2026-11-15T16:56:10.332Z",
@@ -594,13 +545,6 @@
     "ctimeMs": 1794761770459.8303,
     "filename": "crescent-nebula-c27-seestar-s50-pro-2026-09-07.jpg"
   },
-  "astrophotography/deep-sky/nebulas/dumbbell-nebula-m27-unistellar-odyssey-2026-06-17-2.jpeg": {
-    "mtime": "2026-11-15T16:56:10.464Z",
-    "mtimeMs": 1794761770463.8303,
-    "ctime": "2026-11-15T16:56:10.464Z",
-    "ctimeMs": 1794761770463.8303,
-    "filename": "dumbbell-nebula-m27-unistellar-odyssey-2026-06-17-2.jpeg"
-  },
   "astrophotography/deep-sky/nebulas/dumbbell-nebula-m27-unistellar-odyssey-2026-06-17.jpeg": {
     "mtime": "2026-11-15T16:56:10.468Z",
     "mtimeMs": 1794761770467.8303,
@@ -614,20 +558,6 @@
     "ctime": "2026-11-15T16:56:10.468Z",
     "ctimeMs": 1794761770467.8303,
     "filename": "eagle-nebula-m16-unistellar-odyssey-2026-06-16-2.jpeg"
-  },
-  "astrophotography/deep-sky/nebulas/eagle-nebula-m16-unistellar-odyssey-2026-06-16.jpeg": {
-    "mtime": "2026-11-15T16:56:10.468Z",
-    "mtimeMs": 1794761770467.8303,
-    "ctime": "2026-11-15T16:56:10.468Z",
-    "ctimeMs": 1794761770467.8303,
-    "filename": "eagle-nebula-m16-unistellar-odyssey-2026-06-16.jpeg"
-  },
-  "astrophotography/deep-sky/nebulas/eagle-nebula-m16-unistellar-odyssey-2026-06-17.jpg": {
-    "mtime": "2026-11-15T16:56:10.468Z",
-    "mtimeMs": 1794761770467.8303,
-    "ctime": "2026-11-15T16:56:10.468Z",
-    "ctimeMs": 1794761770467.8303,
-    "filename": "eagle-nebula-m16-unistellar-odyssey-2026-06-17.jpg"
   },
   "astrophotography/deep-sky/nebulas/eta-carina-nebula-dwarf-3-2026-09-01.jpg": {
     "mtime": "2026-11-15T16:56:10.472Z",
@@ -657,26 +587,12 @@
     "ctimeMs": 1794761770479.8303,
     "filename": "helix-nebula-unistellar-odyssey-2026-06-19.jpeg"
   },
-  "astrophotography/deep-sky/nebulas/lagoon-nebula-m8-unistellar-odyssey-2026-06-13-2.jpg": {
-    "mtime": "2026-11-15T16:56:10.480Z",
-    "mtimeMs": 1794761770479.8303,
-    "ctime": "2026-11-15T16:56:10.480Z",
-    "ctimeMs": 1794761770479.8303,
-    "filename": "lagoon-nebula-m8-unistellar-odyssey-2026-06-13-2.jpg"
-  },
   "astrophotography/deep-sky/nebulas/lagoon-nebula-m8-unistellar-odyssey-2026-06-13-3.jpg": {
     "mtime": "2026-11-15T16:56:10.484Z",
     "mtimeMs": 1794761770483.8303,
     "ctime": "2026-11-15T16:56:10.484Z",
     "ctimeMs": 1794761770483.8303,
     "filename": "lagoon-nebula-m8-unistellar-odyssey-2026-06-13-3.jpg"
-  },
-  "astrophotography/deep-sky/nebulas/lagoon-nebula-m8-unistellar-odyssey-2026-06-13.png": {
-    "mtime": "2026-11-15T16:56:10.488Z",
-    "mtimeMs": 1794761770487.8303,
-    "ctime": "2026-11-15T16:56:10.488Z",
-    "ctimeMs": 1794761770487.8303,
-    "filename": "lagoon-nebula-m8-unistellar-odyssey-2026-06-13.png"
   },
   "astrophotography/deep-sky/nebulas/omega-nebula-m17-unistellar-odyssey-2026-06-17.jpeg": {
     "mtime": "2026-11-15T16:56:10.488Z",
@@ -699,13 +615,6 @@
     "ctimeMs": 1794761770495.8303,
     "filename": "snowball-nebula-unistellar-odyssey-2026-06-19.png"
   },
-  "astrophotography/deep-sky/nebulas/tarantula-nebula-bw-dwarf-3-2026-09-12.jpg": {
-    "mtime": "2026-11-15T16:56:10.500Z",
-    "mtimeMs": 1794761770499.8303,
-    "ctime": "2026-11-15T16:56:10.500Z",
-    "ctimeMs": 1794761770499.8303,
-    "filename": "tarantula-nebula-bw-dwarf-3-2026-09-12.jpg"
-  },
   "astrophotography/deep-sky/nebulas/tarantula-nebula-dwarf-3-2026-09-01.jpg": {
     "mtime": "2026-11-15T16:56:10.500Z",
     "mtimeMs": 1794761770499.8303,
@@ -713,26 +622,12 @@
     "ctimeMs": 1794761770499.8303,
     "filename": "tarantula-nebula-dwarf-3-2026-09-01.jpg"
   },
-  "astrophotography/deep-sky/nebulas/trifid-nebula-m20-unistellar-odyssey-2026-06-13-2.png": {
-    "mtime": "2026-11-15T16:56:10.508Z",
-    "mtimeMs": 1794761770507.8303,
-    "ctime": "2026-11-15T16:56:10.508Z",
-    "ctimeMs": 1794761770507.8303,
-    "filename": "trifid-nebula-m20-unistellar-odyssey-2026-06-13-2.png"
-  },
   "astrophotography/deep-sky/nebulas/trifid-nebula-m20-unistellar-odyssey-2026-06-13-3.jpg": {
     "mtime": "2026-11-15T16:56:10.508Z",
     "mtimeMs": 1794761770507.8303,
     "ctime": "2026-11-15T16:56:10.508Z",
     "ctimeMs": 1794761770507.8303,
     "filename": "trifid-nebula-m20-unistellar-odyssey-2026-06-13-3.jpg"
-  },
-  "astrophotography/deep-sky/nebulas/trifid-nebula-m20-unistellar-odyssey-2026-06-13.jpeg": {
-    "mtime": "2026-11-15T16:56:10.508Z",
-    "mtimeMs": 1794761770507.8303,
-    "ctime": "2026-11-15T16:56:10.508Z",
-    "ctimeMs": 1794761770507.8303,
-    "filename": "trifid-nebula-m20-unistellar-odyssey-2026-06-13.jpeg"
   },
   "astrophotography/deep-sky/nebulas/veil-nebula-complex-seestar-s50-pro-2026-09-06.jpg": {
     "mtime": "2026-11-15T16:56:10.520Z",
@@ -832,13 +727,6 @@
     "ctimeMs": 1794761770575.8303,
     "filename": "globular-cluster-m13-unistellar-odyssey-2026-06-16.jpeg"
   },
-  "astrophotography/deep-sky/star-clusters/globular-cluster-m56-unistellar-odyssey-2026-06-20.png": {
-    "mtime": "2026-11-15T16:56:10.580Z",
-    "mtimeMs": 1794761770579.8303,
-    "ctime": "2026-11-15T16:56:10.580Z",
-    "ctimeMs": 1794761770579.8303,
-    "filename": "globular-cluster-m56-unistellar-odyssey-2026-06-20.png"
-  },
   "astrophotography/deep-sky/star-clusters/globular-cluster-m56-unistellar-odyssey-2026-06-30.jpeg": {
     "mtime": "2026-11-15T16:56:10.584Z",
     "mtimeMs": 1794761770583.8303,
@@ -852,13 +740,6 @@
     "ctime": "2026-11-15T16:56:10.592Z",
     "ctimeMs": 1794761770591.8303,
     "filename": "omega-centauri-c80-dwarf-3-2026-09-05.jpg"
-  },
-  "astrophotography/deep-sky/star-clusters/open-cluster-m29-unistellar-odyssey-2026-06-30.jpeg": {
-    "mtime": "2026-11-15T16:56:10.592Z",
-    "mtimeMs": 1794761770591.8303,
-    "ctime": "2026-11-15T16:56:10.592Z",
-    "ctimeMs": 1794761770591.8303,
-    "filename": "open-cluster-m29-unistellar-odyssey-2026-06-30.jpeg"
   },
   "astrophotography/deep-sky/star-clusters/open-cluster-m29-unistellar-odyssey-2026-07-02.jpg": {
     "mtime": "2026-11-15T16:56:10.592Z",
@@ -887,13 +768,6 @@
     "ctime": "2026-11-15T16:56:10.604Z",
     "ctimeMs": 1794761770603.8303,
     "filename": "20230919_Star-Trails.jpg"
-  },
-  "astrophotography/deep-sky/wide-field/Double Cluster.jpg": {
-    "mtime": "2026-11-15T16:56:10.612Z",
-    "mtimeMs": 1794761770611.8303,
-    "ctime": "2026-11-15T16:56:10.612Z",
-    "ctimeMs": 1794761770611.8303,
-    "filename": "Double Cluster.jpg"
   },
   "astrophotography/deep-sky/wide-field/M31 Wide-1.jpg": {
     "mtime": "2026-11-15T16:56:10.624Z",

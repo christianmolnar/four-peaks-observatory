@@ -12,7 +12,7 @@
 
 - **ASIAir Plus Controller** - Perfect foundation for Plan A
 - **2x ZWO EAF Focusers** - Native integration, temperature compensation  
-- **Telescopes** - Meade 8" SCT + William Optics Zenithstar 81 (excellent pair)
+- **Telescopes** - Meade 8" SCT + William Optics Zenithstar 73 (excellent pair)
 - **Cameras** - ASI533MC, ASI676MC, ASI462MC (all ASIAir native)
 - **Nikon D5300** - Wide-field capability, ASIAir DSLR support confirmed
 - **Wide-Field Lenses** - Rokinon 14mm, Samyang 85mm/135mm (piggyback setup)
@@ -108,7 +108,7 @@
 ### Final Automated Setup
 
 - **Mount** - ZWO AM5N (dual telescope platform)
-- **Primary Telescope** - Zenithstar 81 + ASI533MC (wide-field deep sky)
+- **Primary Telescope** - Zenithstar 73 + ASI533MC (wide-field deep sky)
 - **Secondary Telescope** - 8" SCT + ASI676MC (narrow-field deep sky)
 - **Guide System** - 50mm scope + ASI462MC (proven combination)
 - **Wide-Field System** - Nikon D5300 piggyback on Zenithstar

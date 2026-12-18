@@ -28,7 +28,7 @@
 
 #### **🥉 GOOD: ASI533MM Pro ($600-800)**
 - **Sensor**: Sony IMX533 (APS-C, 9MP)
-- **Best For**: Zenithstar 81, general deep sky work
+- **Best For**: Zenithstar 73, general deep sky work
 - **Pros**: Proven performer, good QE, reasonable price
 - **Cons**: Smaller sensor, lower resolution than newer options
 - **Filter Wheel Required**: ZWO EFW 2" (8-position) - $450

@@ -123,7 +123,7 @@ See [Monochrome Options Guide](ARIZONA_OBSERVATORY_MONOCHROME_OPTIONS.md) for de
 
 - **North America Nebula (NGC 7000)**: Wide Field Dual-Band Success
   - [Reddit r/astrophotography](https://reddit.com/r/astrophotography/search/?q=NGC+7000+L-Ultimate)
-  - Demonstrates wide-field capabilities with your Zenithstar 81 setup
+  - Demonstrates wide-field capabilities with your Zenithstar 73 setup
 
 #### **Before/After Processing Examples**
 - **"From RAW to Hubble Palette: Complete Workflow"** by Nebula Photos
